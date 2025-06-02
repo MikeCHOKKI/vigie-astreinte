@@ -1,0 +1,186 @@
+version: "3.1"
+
+intents:
+  - bot_challenge
+
+  - greet
+
+  - goodbye
+
+  - help
+
+  - create_event
+  - provide_event_title
+  - provide_event_date_debut
+  - provide_event_date_fin
+  - provide_event_lieu
+  - provide_event_type
+  - provide_event_description
+
+entities:
+  - event_title
+  - event_date_debut
+  - event_date_fin
+  - event_lieu
+  - event_type
+  - event_nbr_place
+
+slots:
+  event_title:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: event_title
+
+  event_date_debut:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: event_date_debut
+
+  event_description:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: event_description
+
+  event_date_fin:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: event_date_fin
+
+  event_lieu:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: event_lieu
+
+  event_nbr_place:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: event_nbr_place
+
+  event_type:
+    type: categorical
+    values:
+      - conférence
+      - atelier
+      - formation
+      - réunion
+      - webinaire
+      - séminaire
+      - networking
+      - présentation
+      - autre
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: event_type
+
+  request_slot:
+    type: categorical
+    values:
+      - event_title
+      - event_date_debut
+      - event_date_fin
+      - event_lieu
+      - event_type
+      - event_nbr_place
+    influence_conversation: true
+    mappings:
+      - type: from_text
+
+forms:
+  event_form:
+    required_slots:
+      - event_title
+      - event_date_debut
+      - event_date_fin
+      - event_lieu
+      - event_type
+      - event_nbr_place
+      - event_description
+
+responses:
+  utter_iamabot:
+    - text: "Je suis un assistant virtuel 🤖 !"
+
+  utter_greet:
+    - text: "Bonjour ! Comment puis-je vous aider aujourd'hui ?"
+    - text: "Salut ! Que puis-je faire pour vous ?"
+    - text: "Bonjour ! Comment puis-je vous aider ?"
+
+  utter_goodbye:
+    - text: "Au revoir ! N'hésitez pas à revenir si vous avez besoin d'aide."
+    - text: "À bientôt ! Bonne journée !"
+    - text: "Au revoir et à bientôt !"
+
+  utter_help:
+    - text: "Je suis là pour vous aider. Posez-moi une question ou lancez une commande."
+
+  utter_ask_event_title:
+    - text: "Quel est le titre de votre événement ?"
+    - text: "Comment souhaitez-vous nommer votre événement ?"
+    - text: "Quel titre donnez-vous à cet événement ?"
+
+  utter_ask_event_description:
+    - text: "Pouvez-vous fournir une brève description de l'événement ?"
+    - text: "Quelle est la description de votre événement ?"
+    - text: "Dites-m'en un peu plus sur l'événement."
+
+  utter_ask_event_date_debut:
+    - text: "À quelle date commence l'événement ?"
+    - text: "Quand débute cet événement ?"
+    - text: "Pour quelle date programmez-vous commencer cet événement ?"
+
+  utter_ask_event_date_fin:
+    - text: "À quelle date se termine l'événement ?"
+    - text: "Quand termine cet événement ?"
+    - text: "Pour quelle date programmez-vous terminer cet événement ?"
+
+  utter_ask_event_lieu:
+    - text: "Où se déroulera l'événement ?"
+    - text: "Quel est le lieu de l'événement ?"
+    - text: "Dans quel endroit organisez-vous cet événement ?"
+
+  utter_ask_event_type:
+    - text: "Quel type d'événement organisez-vous ? (conférence, atelier, formation, réunion, webinaire, etc.)"
+    - text: "De quel type d'événement s'agit-il ?"
+    - text: "Quelle est la nature de votre événement ?"
+
+  utter_confirm_event:
+    - text: "Récapitulatif de votre événement :\n- Titre : {event_title}\n- Date de début : {event_date_debut}\n- Date de fin : {event_date_fin}\n- Lieu : {event_lieu}\n- Type : {event_type}\n\nEst-ce correct ?"
+
+  utter_event_created:
+    - text: "Parfait ! Votre événement '{event_title}' a été créé avec succès ! 🎉"
+    - text: "Excellent ! L'événement '{event_title}' est maintenant enregistré ! ✅"
+
+  utter_slots_values:
+    - text: |
+        Voici les informations collectées :
+        - Titre : {event_title}
+        - Date début : {event_date_debut}
+        - Date fin : {event_date_fin}
+        - Lieu : {event_lieu}
+        - Type : {event_type}
+        - Places : {event_nbr_place}
+        - Description : {event_description}
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+
+actions:
+  - validate_event_form
+  - action_submit_event_form
+  - action_show_event_summary
+  - action_handle_out_of_scope
+  - action_reset_slots

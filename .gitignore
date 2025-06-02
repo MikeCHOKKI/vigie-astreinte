@@ -1,0 +1,42 @@
+# Environnement virtuel Python
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Fichiers de log / de débogage
+*.log
+*.tmp
+*.swp
+*.bak
+*.db
+
+# Modèles Rasa entraînés
+models/
+*.tar.gz
+
+# Cache Rasa & temporaire
+.rasa/
+rasa.db
+.events.json
+*.json.gz
+*.jsonl
+
+# Dossiers de test ou d'expérimentation
+tests/__pycache__/
+notebooks/
+*.ipynb_checkpoints
+
+# Configs personnelles
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# En cas d’utilisation de Docker
+*.pid
+docker-compose.override.yml

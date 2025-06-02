@@ -1,0 +1,31 @@
+version: "3.1"
+
+stories:
+
+  - story: Démarrage de la création d'un événement
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: create_event
+      - action: event_form
+      - active_loop: event_form
+
+  - story: Utilisateur demande de l'aide
+    steps:
+      - intent: help
+      - action: utter_help
+
+  - story: Utilisateur dit au revoir
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: Détection de bot
+    steps:
+      - intent: bot_challenge
+      - action: utter_iamabot
+
+  - story: Redémarrage propre de la conversation
+    steps:
+      - intent: restart
+      - action: action_restart

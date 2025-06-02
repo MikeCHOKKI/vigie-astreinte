@@ -1,0 +1,100 @@
+version: "3.1"
+
+nlu:
+
+  - intent: greet
+    examples: |
+      - Salut
+      - Bonjour
+      - Coucou
+      - Hello
+      - Hey, assistant
+      - Salut, t’es là ?
+
+  - intent: goodbye
+    examples: |
+      - Au revoir
+      - À plus tard
+      - Bye bye
+      - À bientôt
+      - Merci, c’est tout
+      - Ciao
+
+  - intent: bot_challenge
+    examples: |
+      - Es-tu un robot ?
+      - Es-tu réel ?
+      - Qui t’a créé ?
+      - Est-ce que tu es humain ?
+      - T’es une IA ou quoi ?
+
+  - intent: help
+    examples: |
+      - Que peux-tu faire ?
+      - Aide-moi
+      - J’ai besoin d’aide
+      - Comment tu fonctionnes ?
+      - Qu’est-ce que je peux te demander ?
+
+  - intent: create_event
+    examples: |
+      - Je veux créer un événement
+      - Aide-moi à planifier un événement
+      - J’aimerais enregistrer un nouvel événement
+      - Organise un événement pour moi
+      - On peut créer un événement ensemble ?
+
+  - intent: provide_event_title
+    examples: |
+      - Le titre est [Atelier d'intelligence artificielle](event_title)
+      - Ça s'appelle [Forum des innovateurs](event_title)
+      - Je veux appeler ça [Conférence Tech 2025](event_title)
+      - Le nom sera [Semaine du Numérique](event_title)
+
+  - intent: provide_event_description
+    examples: |
+      - L’événement portera sur les dernières avancées en IA
+      - Il s’agit d’un atelier pratique pour étudiants en informatique
+      - C’est une conférence pour les passionnés de cybersécurité
+      - Une présentation rapide des projets étudiants du semestre
+
+  - intent: provide_event_date_debut
+    examples: |
+      - Ça commence le [15 juillet 2025](event_date_debut)
+      - L’événement débute le [02/09/2025](event_date_debut)
+      - Début prévu le [1er août](event_date_debut)
+      - Le lancement est prévu pour le [05-10-2025](event_date_debut)
+
+  - intent: provide_event_date_fin
+    examples: |
+      - Ça se termine le [17 juillet 2025](event_date_fin)
+      - Fin prévue le [04/09/2025](event_date_fin)
+      - L’événement se termine le [2 août](event_date_fin)
+      - Ça finit le [07-10-2025](event_date_fin)
+
+  - intent: provide_event_lieu
+    examples: |
+      - Ce sera à [Cotonou](event_lieu)
+      - L’événement se passe à [l’Université d’Abomey-Calavi](event_lieu)
+      - On l’organise à [Parakou](event_lieu)
+      - Lieu : [Maison des jeunes de Porto-Novo](event_lieu)
+
+  - intent: provide_event_type
+    examples: |
+      - C’est une [conférence](event_type)
+      - Il s’agit d’un [atelier](event_type)
+      - C’est une [formation](event_type)
+      - Ce sera un [webinaire](event_type)
+      - C’est une [réunion](event_type)
+      - C’est un [séminaire](event_type)
+      - Une [présentation](event_type) sur la cybersécurité
+      - C’est un événement de type [networking](event_type)
+      - Autre : un [brainstorm créatif](event_type)
+
+  - intent: provide_event_nbr_place
+    examples: |
+      - Il y aura [50](event_nbr_place) places
+      - [100](event_nbr_place) participants attendus
+      - On prévoit [25](event_nbr_place) personnes
+      - Nombre de places : [200](event_nbr_place)
+

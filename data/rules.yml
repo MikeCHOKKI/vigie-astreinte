@@ -1,0 +1,31 @@
+version: "3.1"
+
+rules:
+
+  - rule: Démarrer le formulaire de création d’événement
+    steps:
+      - intent: create_event  # ou submit_event si tu préfères
+      - action: event_form
+      - active_loop: event_form
+
+  - rule: Formulaire terminé
+    condition:
+      - active_loop: event_form
+    steps:
+      - action: action_submit_event_form
+      - active_loop: null
+
+  - rule: Résumé de l’événement
+    steps:
+      - intent: show_event_summary
+      - action: action_show_event_summary
+
+  - rule: Réinitialiser les données de formulaire
+    steps:
+      - intent: reset_form_data
+      - action: action_reset_slots
+
+  - rule: Intent hors contexte
+    steps:
+      - intent: out_of_scope
+      - action: action_handle_out_of_scope
